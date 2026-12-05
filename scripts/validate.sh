@@ -18,7 +18,7 @@ if grep -RnoE "[a-z0-9.-]+\.(com|net|org|io)" . --exclude-dir=.git \
   | grep -v "example.com" | grep -v "github.com" | grep -v "kubernetes.io" \
   | grep -v "registry.k8s.io" | grep -v "quay.io" | grep -v "prom/" \
   | grep -v "\.io:" | grep -v "apiVersion" | grep -v "apiGroups" \
-  | grep -viE "argoproj\.io|kyverno\.io|storage\.k8s\.io|networking\.k8s\.io|rbac\.authorization\.k8s\.io|kustomize\.config\.k8s\.io|velero\.io|rancher\.io|cilium\.io|cert-manager\.io|letsencrypt\.org|monitoring\.coreos\.com|img\.shields\.io|ko-fi\.com|buymeacoffee\.com|github\.com|hetzner\.cloud|hooks\.slack\.com|bitnami\.com|external-secrets\.io|get\.k3s\.io|raw\.githubusercontent\.com|vault\.hashicorp\.com"; then
+  | grep -viE "argoproj\.io|kyverno\.io|storage\.k8s\.io|networking\.k8s\.io|rbac\.authorization\.k8s\.io|kustomize\.config\.k8s\.io|velero\.io|rancher\.io|cilium\.io|cert-manager\.io|letsencrypt\.org|monitoring\.coreos\.com|img\.shields\.io|ko-fi\.com|buymeacoffee\.com|github\.com|hetzner\.cloud|hooks\.slack\.com|bitnami\.com|external-secrets\.io|get\.k3s\.io|raw\.githubusercontent\.com|vault\.hashicorp\.com|conventionalcommits\.org|contributor-covenant\.org"; then
   echo "Potential real domain detected" >&2
   exit 1
 fi
