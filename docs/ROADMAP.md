@@ -14,9 +14,10 @@
 - [x] Documentation (architecture, getting-started, minimal, modules, security, roadmap, runbooks)
 - [x] Monetization (Ko-fi, discreet)
 - [x] Cross-link to amalur-idp
-- [ ] Release v0.2.0 (manual on GitHub — token lacks access)
-- [ ] GitHub Topics (manual — token lacks access)
-- [ ] GitHub Discussions (manual — token lacks access)
+- [x] Release v0.2.0 (GitHub)
+- [x] GitHub Topics
+- [x] GitHub Discussions
+- [x] History sanitised (single clean commit)
 
 ### Tested ✅
 - [x] Kubernetes base (namespaces, RBAC, storage, quotas, limits, PDB)
