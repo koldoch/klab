@@ -1,0 +1,17 @@
+# Example Traefik IngressRoute (if using Traefik instead of NGINX).
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: example-app
+  namespace: apps
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`app.example.com`)
+      kind: Rule
+      services:
+        - name: example-app
+          port: 80
+  tls:
+    secretName: example-app-tls

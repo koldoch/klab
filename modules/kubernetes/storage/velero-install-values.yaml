@@ -1,0 +1,26 @@
+# Example Velero Helm values (sanitised).
+configuration:
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: klab-backups
+      config:
+        region: us-east-1
+        s3ForcePathStyle: "true"
+        s3Url: https://s3.example.com
+  volumeSnapshotLocation:
+    - name: default
+      provider: aws
+credentials:
+  useSecret: true
+  secretContents:
+    cloud: |
+      [default]
+      aws_access_key_id = replace-me
+      aws_secret_access_key = replace-me
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.9.0
+    volumeMounts:
+      - mountPath: /target
+        name: plugins

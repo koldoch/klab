@@ -1,0 +1,26 @@
+# Example namespaces for a small homelab cluster.
+# Adjust names to your convention.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform
+  labels:
+    kubernetes.io/metadata.name: platform
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: apps
+  labels:
+    kubernetes.io/metadata.name: apps
+    pod-security.kubernetes.io/enforce: baseline
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability
+  labels:
+    kubernetes.io/metadata.name: observability

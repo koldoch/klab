@@ -1,0 +1,23 @@
+# Root application: manages all child applications under ../apps/
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: klab-root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/klab.git
+    targetRevision: main
+    path: modules/gitops/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

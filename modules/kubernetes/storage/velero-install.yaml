@@ -1,0 +1,22 @@
+# Velero install via Helm (example values).
+# helm install velero vmware-tanzu/velero -f velero-install.yaml
+configuration:
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: klab-backups
+      config:
+        region: us-east-1
+        s3ForcePathStyle: "true"
+        s3Url: https://s3.example.com
+  volumeSnapshotLocation:
+    - name: default
+      provider: aws
+credentials:
+  useSecret: true
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.9.0
+    volumeMounts:
+      - mountPath: /target
+        name: plugins

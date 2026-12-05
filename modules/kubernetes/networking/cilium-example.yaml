@@ -1,0 +1,19 @@
+# Example Cilium LoadBalancer IP pool and L2 announcement policy.
+# Replace CIDR and interface with your own values.
+apiVersion: cilium.io/v2alpha1
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: public-ip-pool
+spec:
+  blocks:
+    - cidr: "203.0.113.10/32"
+---
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: l2-policy
+spec:
+  interfaces:
+    - eth0
+  externalIPs: true
+  loadBalancerIPs: true

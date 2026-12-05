@@ -1,0 +1,27 @@
+# Example Terraform for a small cloud VM (sanitised).
+# Rename to main.tf and adjust provider/credentials.
+
+terraform {
+  required_providers {
+    hcloud = {
+      source  = "hetznercloud/hcloud"
+      version = "~> 1.45"
+    }
+  }
+}
+
+variable "hcloud_token" {
+  type      = string
+  sensitive = true
+}
+
+provider "hcloud" {
+  token = var.hcloud_token
+}
+
+resource "hcloud_server" "klab" {
+  name        = "klab-node"
+  image       = "ubuntu-24.04"
+  server_type = "cx22"
+  location    = "nbg1"
+}

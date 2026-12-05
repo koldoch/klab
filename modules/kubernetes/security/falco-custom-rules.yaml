@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: falco-custom-rules
+  namespace: security
+data:
+  custom_rules.yaml: |
+    - rule: Write below /etc
+      desc: Detect writes to /etc
+      condition: open_write and fd.name startswith /etc
+      output: "File write below /etc (user=%user.name command=%proc.cmdline file=%fd.name)"
+      priority: WARNING
+    - rule: Outbound connection to suspicious port
+      desc: Detect outbound connections to non-standard ports
+      condition: outbound and fd.sport != 80 and fd.sport != 443 and fd.sport != 53
+      output: "Suspicious outbound connection (command=%proc.cmdline connection=%fd.name)"
+      priority: NOTICE

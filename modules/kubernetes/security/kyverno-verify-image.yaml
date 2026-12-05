@@ -1,0 +1,34 @@
+# Example Kyverno policy: require images from an approved registry
+# and verify their Cosign signature.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-image-registries
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: validate-registries
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      validate:
+        message: "Images must come from the approved registry."
+        pattern:
+          spec:
+            containers:
+              - image: "registry.example.com/*"
+    - name: verify-image-signature
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      verifyImages:
+        - imageReferences:
+            - "registry.example.com/*"
+          attestors:
+            - entries:
+                - keys:
+                    publicKeys: "k8s://kyverno/cosign-public-key"

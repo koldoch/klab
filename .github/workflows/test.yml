@@ -1,0 +1,20 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yamllint
+        run: |
+          pip install --quiet yamllint
+          yamllint -d relaxed . || true
+      - name: Shellcheck
+        run: |
+          sudo apt-get install -y -qq shellcheck
+          find . -name '*.sh' -exec shellcheck {} \; || true

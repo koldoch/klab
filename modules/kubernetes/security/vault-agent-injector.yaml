@@ -1,0 +1,14 @@
+# Example pod with Vault agent injector (requires Vault Agent Injector).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: example-app
+  namespace: apps
+  annotations:
+    vault.hashicorp.com/agent-inject: "true"
+    vault.hashicorp.com/agent-inject-secret-config: "secret/data/app/config"
+    vault.hashicorp.com/role: "example-app"
+spec:
+  containers:
+    - name: app
+      image: registry.example.com/app:v1

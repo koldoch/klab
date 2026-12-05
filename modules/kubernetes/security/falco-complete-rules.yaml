@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: falco-rules
+  namespace: security
+data:
+  falco_rules.yaml: |
+    - rule: Terminal shell in container
+      desc: Detect shell spawned in a container
+      condition: spawned_process and container and proc.name in (bash, sh, zsh, ash)
+      output: "Shell in container (user=%user.name container=%container.name image=%container.image.repository)"
+      priority: WARNING
+    - rule: Write below /etc
+      desc: Detect writes to /etc
+      condition: open_write and fd.name startswith /etc
+      output: "Write below /etc (user=%user.name command=%proc.cmdline file=%fd.name)"
+      priority: WARNING
+    - rule: Outbound connection
+      desc: Detect outbound connections
+      condition: outbound and not (fd.sport in (80, 443, 53))
+      output: "Outbound connection (command=%proc.cmdline connection=%fd.name)"
+      priority: NOTICE

@@ -1,0 +1,31 @@
+pipeline {
+  agent any
+  environment {
+    REGISTRY = credentials('registry-creds')
+    IMAGE = 'registry.example.com/klab/app'
+  }
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+    stage('Build') {
+      steps { sh 'docker build -t $IMAGE:$BUILD_NUMBER .' }
+    }
+    stage('Test') {
+      steps { sh 'echo "run tests here"' }
+    }
+    stage('Scan') {
+      steps { sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL $IMAGE:$BUILD_NUMBER' }
+    }
+    stage('Push') {
+      steps { sh 'docker push $IMAGE:$BUILD_NUMBER' }
+    }
+    stage('Deploy') {
+      steps { sh 'kubectl set image deployment/app app=$IMAGE:$BUILD_NUMBER' }
+    }
+  }
+  post {
+    failure { echo 'Pipeline failed' }
+    success { echo 'Pipeline succeeded' }
+  }
+}

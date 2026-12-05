@@ -1,0 +1,60 @@
+# OS & editor artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Secrets, credentials, tokens & local environment
+*.env
+*.env.*
+!*.env.example
+!*.env.template
+!*.env.ctmpl
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+secrets/
+.vault-token
+kubeconfig
+*kubeconfig*
+!*kubeconfig*.example
+
+# Terraform
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.terraform/
+.terraform.lock.hcl
+
+# Docker / Helm build artifacts
+*.tgz
+*.tar
+charts/*.tgz
+.chartpress
+.helm/
+
+# Logs & temporary files
+*.log
+logs/
+tmp/
+temp/

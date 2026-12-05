@@ -1,0 +1,24 @@
+// Example declarative pipeline. Secrets come from Jenkins credentials / Vault.
+pipeline {
+  agent any
+  environment {
+    REGISTRY = credentials('registry-creds')
+  }
+  stages {
+    stage('Build') {
+      steps {
+        sh 'echo "build here"'
+      }
+    }
+    stage('Test') {
+      steps {
+        sh 'echo "test here"'
+      }
+    }
+    stage('Push') {
+      steps {
+        sh 'echo "push here"'
+      }
+    }
+  }
+}

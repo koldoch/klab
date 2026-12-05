@@ -1,0 +1,25 @@
+# Example Mimir deployment (long-term storage for Prometheus).
+# Status: 🟡 Example — not yet validated.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mimir
+  namespace: observability
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mimir
+  template:
+    metadata:
+      labels:
+        app: mimir
+    spec:
+      containers:
+        - name: mimir
+          image: grafana/mimir:2.13.0
+          args:
+            - -config.file=/etc/mimir/mimir.yaml
+          ports:
+            - containerPort: 8080
+            - containerPort: 9009
