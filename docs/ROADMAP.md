@@ -6,7 +6,7 @@
 - 🟡 Example (based on experience, not yet validated)
 - 🔴 Untested (theoretical)
 
-## Current state (v0.2.0)
+## Current state (v0.2.1)
 
 - [x] Repository created (private)
 - [x] CI/CD (sanitize-check, security-scan, test)
@@ -15,6 +15,7 @@
 - [x] Monetization (Ko-fi, discreet)
 - [x] Cross-link to amalur-idp
 - [x] Release v0.2.0 (GitHub)
+- [x] Release v0.2.1 (GitHub)
 - [x] GitHub Topics
 - [x] GitHub Discussions
 - [x] History sanitised (single clean commit)

@@ -4,8 +4,15 @@ All notable changes to klab are documented here.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
 ### Added
-- Longhorn values example and storage guide.
+- Longhorn Helm values example and storage guide.
+- Detailed CONTRIBUTING, CODE_OF_CONDUCT and SECURITY documentation.
+
+## [0.2.0] - 2026-12-05
+
+### Added
 - Loki, Tempo, Prometheus alerting rules, Grafana datasources.
 - Cilium, cert-manager, Falco, Kyverno, Velero modules.
 - Docker Compose full stack.
