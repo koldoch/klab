@@ -5,6 +5,7 @@ All notable changes to klab are documented here.
 ## [Unreleased]
 
 ### Added
+- Longhorn values example and storage guide.
 - Loki, Tempo, Prometheus alerting rules, Grafana datasources.
 - Cilium, cert-manager, Falco, Kyverno, Velero modules.
 - Docker Compose full stack.

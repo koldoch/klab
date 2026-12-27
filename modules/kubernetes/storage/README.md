@@ -1,9 +1,10 @@
 # Storage module
 
-> Status: ✅ Tested (storage classes, Velero)
+> Status: ✅ Tested (Longhorn, storage classes, Velero)
 
-Storage classes and backup.
+Longhorn distributed storage, storage classes and backup.
 
+- `longhorn-values.example.yaml` – Longhorn Helm values (2 replicas, `/var/lib/longhorn`). ✅
 - `storage-classes.yaml` – example storage classes. ✅
 - `velero-schedule.yaml` – Velero schedule. 🟡
 - `velero-install.yaml` – Velero install values. 🟡

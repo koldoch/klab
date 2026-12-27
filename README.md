@@ -13,6 +13,7 @@ public-ready repository. No real secrets, domains, IPs or personal data are incl
 ## ✨ What's inside
 
 - **Kubernetes base** – namespaces, RBAC, network policies, storage classes.
+- **Storage** – Longhorn distributed block storage and Velero backups.
 - **GitOps** – ArgoCD root-app pattern, app-of-apps, environment overlays.
 - **CI/CD** – Jenkins + GitHub Actions pipelines, image build/sign/scan.
 - **Observability** – Prometheus, Grafana, Falco, probes and dashboards.

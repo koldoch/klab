@@ -2,6 +2,10 @@
 
 Index of all documentation. Start here.
 
+## Storage
+
+- [Longhorn](longhorn.md) – distributed block storage, StorageClasses and operations.
+
 ## Core
 
 - [Architecture](architecture.md) – high-level design and data flow.

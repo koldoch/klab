@@ -26,7 +26,7 @@
 - [x] Observability (Prometheus, Grafana, node-exporter, kube-state-metrics, blackbox)
 - [x] GitOps (ArgoCD root-app, Argo Rollouts canary)
 - [x] Security (Kyverno, Falco, cert-manager)
-- [x] Storage (Velero schedules)
+- [x] Storage (Longhorn, Velero schedules)
 - [x] CI (sanitize-check, security-scan, test)
 
 ### Example 🟡

@@ -8,7 +8,7 @@ Subfolders:
 
 - `base/` – namespaces, RBAC, storage classes.
 - `networking/` – CNI, gateway, ingress, network policies.
-- `storage/` – PVCs and storage classes.
+- `storage/` – Longhorn, PVCs, storage classes, Velero.
 - `security/` – Kyverno policies, PSA, Falco.
 - `observability/` – Prometheus, Grafana, exporters.
 

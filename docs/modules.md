@@ -9,7 +9,7 @@ Status: ✅ tested | 🟡 example | 🔴 untested
 
 - `base/` – namespaces, RBAC, storage classes, PDB, quotas, limits. ✅
 - `networking/` – CNI, gateway, ingress, network policies, Cilium. ✅
-- `storage/` – PVCs, storage classes, Velero. ✅
+- `storage/` – Longhorn, PVCs, storage classes, Velero. ✅
 - `security/` – Kyverno, PSA, Falco, cert-manager. ✅ | sealed/external secrets. 🟡
 - `observability/` – Prometheus, Grafana, node-exporter, kube-state-metrics, blackbox. ✅ | Loki, Tempo, alerting, dashboards, Mimir. 🟡
 - `argorollout/` – Canary rollout. ✅

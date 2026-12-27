@@ -1,0 +1,13 @@
+# Example Longhorn Helm values (sanitised).
+# helm repo add longhorn https://charts.longhorn.io
+# helm install longhorn longhorn/longhorn \
+#   --namespace longhorn-system --create-namespace \
+#   -f longhorn-values.example.yaml
+preUpgradeChecker:
+  jobEnabled: false
+defaultSettings:
+  defaultDataPath: /var/lib/longhorn
+  defaultReplicaCount: '{"v1":"2","v2":"2"}'
+persistence:
+  defaultClass: true
+  defaultClassReplicaCount: 2
